@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎊 HOLI GAME ZONE - 5 Creative Games</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .color-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .raindrop {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(255,255,255,0.6);
+            border-radius: 50%;
+            animation: rain linear infinite;
+        }
+
+        @keyframes rain {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 60px;
+            margin: 20px 0 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: glow 3s infinite;
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 20px 60px rgba(255,107,107,0.5); }
+            33% { box-shadow: 0 20px 60px rgba(78,205,196,0.5); }
+            66% { box-shadow: 0 20px 60px rgba(255,230,109,0.5); }
+        }
+
+        .header h1 {
+            font-size: 5rem;
+            background: linear-gradient(45deg, #f093fb, #f5576c, #4ecdc4, #ffe66d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 40px rgba(255,255,255,0.5);
+            animation: dance 2s infinite;
+        }
+
+        @keyframes dance {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+
+        .header p {
+            font-size: 1.5rem;
+            color: #666;
+        }
+
+        /* Game Grid */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        /* Game Cards */
+        .game-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 50px;
+            padding: 25px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: float 6s infinite;
+        }
+
+        .game-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 70px rgba(0,0,0,0.4);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .game-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            text-align: center;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+
+        /* Game 1 - Color Match Mania */
+        .color-match {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .target-box {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+            border-radius: 30px;
+            animation: pulse 1s infinite;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .color-options-match {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .color-option-match {
+            aspect-ratio: 1;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 3px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .color-option-match:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        /* Game 2 - Splash Shooter */
+        .splash-game {
+            text-align: center;
+        }
+
+        .splash-canvas {
+            width: 100%;
+            height: 250px;
+            border-radius: 30px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            cursor: crosshair;
+            margin: 15px 0;
+        }
+
+        .shooter-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        .shooter-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255,107,107,0.3);
+        }
+
+        .shooter-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255,107,107,0.5);
+        }
+
+        /* Game 3 - Color Memory */
+        .memory-game {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            font-weight: bold;
+            transform-style: preserve-3d;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .memory-card.flipped {
+            background: white;
+            color: #333;
+            transform: rotateY(180deg);
+        }
+
+        .memory-card.matched {
+            background: #28a745;
+            animation: matched 0.5s;
+        }
+
+        @keyframes matched {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Game 4 - Color Splash Paint */
+        .paint-game {
+            text-align: center;
+        }
+
+        .paint-canvas {
+            width: 100%;
+            height: 250px;
+            border-radius: 30px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin: 15px 0;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="%23ff6b6b"/></svg>') 12 12, auto;
+        }
+
+        .paint-tools {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        .paint-color {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid white;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .paint-color:hover {
+            transform: scale(1.2);
+        }
+
+        .paint-color.selected {
+            border: 4px solid #333;
+            transform: scale(1.1);
+        }
+
+        /* Game 5 - Balloon Pop Holi */
+        .balloon-game {
+            position: relative;
+            height: 300px;
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+            border-radius: 30px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .balloon {
+            position: absolute;
+            width: 60px;
+            height: 70px;
+            background: red;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.1s;
+            animation: floatBalloon 3s infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            width: 2px;
+            height: 30px;
+            background: #666;
+        }
+
+        @keyframes floatBalloon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .balloon.pop {
+            transform: scale(0);
+            opacity: 0;
+            transition: all 0.2s;
+        }
+
+        /* Score Board */
+        .score-board {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .score-item {
+            background: rgba(255,255,255,0.9);
+            padding: 20px 40px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            font-size: 1.3rem;
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+            animation: scoreGlow 2s infinite;
+        }
+
+        @keyframes scoreGlow {
+            0%, 100% { box-shadow: 0 10px 30px rgba(255,107,107,0.3); }
+            50% { box-shadow: 0 10px 30px rgba(78,205,196,0.3); }
+        }
+
+        .score-value {
+            color: #ff6b6b;
+            font-size: 2rem;
+            margin-left: 10px;
+        }
+
+        /* Reset Button */
+        .reset-btn {
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin: 30px auto;
+            display: block;
+        }
+
+        .reset-btn:hover {
+            transform: scale(1.1) rotate(2deg);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        /* Holi Facts Ticker */
+        .facts-ticker {
+            background: rgba(255,255,255,0.9);
+            padding: 15px;
+            border-radius: 50px;
+            margin: 30px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            animation: ticker 20s linear infinite;
+        }
+
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .fact {
+            display: inline-block;
+            margin-right: 50px;
+            font-size: 1.1rem;
+            color: #333;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 3rem;
+            }
+            
+            .game-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .score-item {
+                padding: 15px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Color Rain Background -->
+    <div class="color-rain" id="colorRain"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎨 HOLI GAME ZONE 🎨</h1>
+            <p>5 Creative Games - Play, Splash & Enjoy!</p>
+        </header>
+
+        <!-- Score Board -->
+        <div class="score-board">
+            <div class="score-item">Game 1: <span class="score-value" id="score1">0</span></div>
+            <div class="score-item">Game 2: <span class="score-value" id="score2">0</span></div>
+            <div class="score-item">Game 3: <span class="score-value" id="score3">0</span></div>
+            <div class="score-item">Game 4: <span class="score-value" id="score4">0</span></div>
+            <div class="score-item">Game 5: <span class="score-value" id="score5">0</span></div>
+        </div>
+
+        <!-- Game Grid -->
+        <div class="game-grid">
+            <!-- Game 1: Color Match Mania -->
+            <div class="game-card">
+                <div class="game-title">🌈 COLOR MATCH MANIA</div>
+                <div class="color-match">
+                    <div class="target-box" id="targetColor" style="background: #ff6b6b;"></div>
+                    <div class="color-options-match" id="colorOptions"></div>
+                    <div style="text-align: center; font-size: 1.2rem; color: #666;">
+                        Find the matching color!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game 2: Splash Shooter -->
+            <div class="game-card">
+                <div class="game-title">💧 SPLASH SHOOTER</div>
+                <div class="splash-game">
+                    <canvas id="splashCanvas" class="splash-canvas"></canvas>
+                    <div class="shooter-controls">
+                        <button class="shooter-btn" onclick="shootSplash()">🔫 SHOOT</button>
+                        <button class="shooter-btn" onclick="changeSplashColor()">🌈 CHANGE COLOR</button>
+                        <button class="shooter-btn" onclick="clearSplashes()">🧹 CLEAR</button>
+                    </div>
+                    <div style="display: flex; gap: 10px; justify-content: center;">
+                        <div style="width: 30px; height: 30px; border-radius: 50%; background: #ff6b6b;" onclick="setSplashColor('#ff6b6b')"></div>
+                        <div style="width: 30px; height: 30px; border-radius: 50%; background: #4ecdc4;" onclick="setSplashColor('#4ecdc4')"></div>
+                        <div style="width: 30px; height: 30px; border-radius: 50%; background: #ffe66d;" onclick="setSplashColor('#ffe66d')"></div>
+                        <div style="width: 30px; height: 30px; border-radius: 50%; background: #c77dff;" onclick="setSplashColor('#c77dff')"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game 3: Color Memory -->
+            <div class="game-card">
+                <div class="game-title">🧠 COLOR MEMORY</div>
+                <div class="memory-game" id="memoryGame"></div>
+                <div style="text-align: center; margin-top: 10px;">
+                    <button class="shooter-btn" onclick="resetMemory()">🔄 New Game</button>
+                </div>
+            </div>
+
+            <!-- Game 4: Color Splash Paint -->
+            <div class="game-card">
+                <div class="game-title">🎨 SPLASH PAINT</div>
+                <div class="paint-game">
+                    <canvas id="paintCanvas" class="paint-canvas"></canvas>
+                    <div class="paint-tools">
+                        <div class="paint-color" style="background: #ff6b6b;" onclick="selectPaintColor('#ff6b6b')"></div>
+                        <div class="paint-color" style="background: #4ecdc4;" onclick="selectPaintColor('#4ecdc4')"></div>
+                        <div class="paint-color" style="background: #ffe66d;" onclick="selectPaintColor('#ffe66d')"></div>
+                        <div class="paint-color" style="background: #c77dff;" onclick="selectPaintColor('#c77dff')"></div>
+                        <div class="paint-color" style="background: #ff9a9e;" onclick="selectPaintColor('#ff9a9e')"></div>
+                        <div class="paint-color" style="background: #a8e6cf;" onclick="selectPaintColor('#a8e6cf')"></div>
+                        <button class="shooter-btn" onclick="clearPaint()">🧹 CLEAR</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game 5: Balloon Pop Holi -->
+            <div class="game-card">
+                <div class="game-title">🎈 BALLOON POP HOLI</div>
+                <div class="balloon-game" id="balloonGame">
+                    <!-- Balloons will be added here -->
+                </div>
+                <div style="text-align: center; margin-top: 10px;">
+                    <button class="shooter-btn" onclick="createBalloons()">🎈 NEW BALLOONS</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reset Button -->
+        <button class="reset-btn" onclick="resetAllGames()">🎉 RESET ALL GAMES 🎉</button>
+
+        <!-- Holi Facts Ticker -->
+        <div class="facts-ticker">
+            <span class="fact">🎨 Holi is also called the "Festival of Colors"!</span>
+            <span class="fact">🌿 Traditional colors were made from flowers!</span>
+            <span class="fact">🔥 Holika Dahan is celebrated the night before!</span>
+            <span class="fact">🥘 Gujiya and Thandai are special Holi treats!</span>
+            <span class="fact">🎊 Holi celebrates the victory of good over evil!</span>
+        </div>
+    </div>
+
+    <script>
+        // Color Rain Background
+        function createColorRain() {
+            const rain = document.getElementById('colorRain');
+            const colors = ['#ff6b6b', '#4ecdc4', '#ffe66d', '#c77dff', '#ff9a9e', '#a8e6cf'];
+            
+            for (let i = 0; i < 50; i++) {
+                const drop = document.createElement('div');
+                drop.className = 'raindrop';
+                drop.style.left = Math.random() * 100 + '%';
+                drop.style.animationDuration = Math.random() * 3 + 2 + 's';
+                drop.style.animationDelay = Math.random() * 2 + 's';
+                drop.style.background = colors[Math.floor(Math.random() * colors.length)];
+                drop.style.width = Math.random() * 30 + 10 + 'px';
+                drop.style.height = drop.style.width;
+                rain.appendChild(drop);
+            }
+        }
+
+        // Game 1: Color Match Mania
+        let score1 = 0;
+        const targetBox = document.getElementById('targetColor');
+        const colorOptions = document.getElementById('colorOptions');
+        let currentTargetColor = '#ff6b6b';
+
+        function generateColorMatch() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#ffe66d', '#c77dff', '#ff9a9e', '#a8e6cf', '#ffd3b6', '#d4a5a5'];
+            currentTargetColor = colors[Math.floor(Math.random() * colors.length)];
+            targetBox.style.background = currentTargetColor;
+            
+            let options = [currentTargetColor];
+            while (options.length < 6) {
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                if (!options.includes(randomColor)) {
+                    options.push(randomColor);
+                }
+            }
+            
+            // Shuffle options
+            options = options.sort(() => Math.random() - 0.5);
+            
+            // Display options
+            colorOptions.innerHTML = '';
+            options.forEach(color => {
+                const option = document.createElement('div');
+                option.className = 'color-option-match';
+                option.style.background = color;
+                option.onclick = () => checkColorMatch(color);
+                colorOptions.appendChild(option);
+            });
+        }
+
+        function checkColorMatch(selectedColor) {
+            if (selectedColor === currentTargetColor) {
+                score1 += 10;
+                document.getElementById('score1').textContent = score1;
+                
+                // Celebration effect
+                targetBox.style.animation = 'pulse 0.5s';
+                setTimeout(() => {
+                    targetBox.style.animation = 'pulse 1s infinite';
+                }, 500);
+                
+                generateColorMatch();
+            } else {
+                // Wrong answer effect
+                targetBox.style.animation = 'shake 0.5s';
+                setTimeout(() => {
+                    targetBox.style.animation = 'pulse 1s infinite';
+                }, 500);
+            }
+        }
+
+        // Game 2: Splash Shooter
+        const splashCanvas = document.getElementById('splashCanvas');
+        const splashCtx = splashCanvas.getContext('2d');
+        let splashColor = '#ff6b6b';
+        let score2 = 0;
+
+        function resizeSplashCanvas() {
+            splashCanvas.width = splashCanvas.offsetWidth;
+            splashCanvas.height = splashCanvas.offsetHeight;
+            clearSplashes();
+        }
+
+        function shootSplash() {
+            const x = Math.random() * splashCanvas.width;
+            const y = Math.random() * splashCanvas.height;
+            
+            // Main splash
+            splashCtx.beginPath();
+            splashCtx.arc(x, y, 25, 0, Math.PI * 2);
+            splashCtx.fillStyle = splashColor;
+            splashCtx.globalAlpha = 0.7;
+            splashCtx.fill();
+            
+            // Droplets
+            for (let i = 0; i < 8; i++) {
+                const angle = (i / 8) * Math.PI * 2;
+                const dx = Math.cos(angle) * 40;
+                const dy = Math.sin(angle) * 40;
+                
+                splashCtx.beginPath();
+                splashCtx.arc(x + dx, y + dy, Math.random() * 10 + 5, 0, Math.PI * 2);
+                splashCtx.fillStyle = splashColor;
+                splashCtx.globalAlpha = 0.4;
+                splashCtx.fill();
+            }
+            
+            score2 += 5;
+            document.getElementById('score2').textContent = score2;
+        }
+
+        splashCanvas.addEventListener('click', shootSplash);
+
+        function changeSplashColor() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#ffe66d', '#c77dff', '#ff9a9e', '#a8e6cf'];
+            splashColor = colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        function setSplashColor(color) {
+            splashColor = color;
+        }
+
+        function clearSplashes() {
+            splashCtx.fillStyle = 'white';
+            splashCtx.fillRect(0, 0, splashCanvas.width, splashCanvas.height);
+        }
+
+        // Game 3: Color Memory
+        let score3 = 0;
+        let memoryCards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+
+        function initMemory() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#ffe66d', '#c77dff', '#ff9a9e', '#a8e6cf', '#ffd3b6', '#d4a5a5'];
+            let cardColors = [...colors.slice(0, 4), ...colors.slice(0, 4)];
+            cardColors = cardColors.sort(() => Math.random() - 0.5);
+            
+            const memoryGame = document.getElementById('memoryGame');
+            memoryGame.innerHTML = '';
+            memoryCards = [];
+            
+            cardColors.forEach((color, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.index = index;
+                card.dataset.color = color;
+                card.onclick = () => flipCard(index);
+                memoryGame.appendChild(card);
+                memoryCards.push({ element: card, color, matched: false });
+            });
+        }
+
+        function flipCard(index) {
+            if (flippedCards.length >= 2) return;
+            if (memoryCards[index].matched) return;
+            
+            const card = memoryCards[index].element;
+            card.textContent = '🎨';
+            card.style.background = memoryCards[index].color;
+            card.classList.add('flipped');
+            
+            flippedCards.push(index);
+            
+            if (flippedCards.length === 2) {
+                checkMatch();
+            }
+        }
+
+        function checkMatch() {
+            const card1 = memoryCards[flippedCards[0]];
+            const card2 = memoryCards[flippedCards[1]];
+            
+            if (card1.color === card2.color) {
+                card1.matched = true;
+                card2.matched = true;
+                card1.element.classList.add('matched');
+                card2.element.classList.add('matched');
+                matchedPairs++;
+                score3 += 20;
+                document.getElementById('score3').textContent = score3;
+                
+                if (matchedPairs === 4) {
+                    setTimeout(() => {
+                        alert('🎉 You won! Great memory!');
+                        resetMemory();
+                    }, 500);
+                }
+            } else {
+                setTimeout(() => {
+                    card1.element.textContent = '';
+                    card1.element.style.background = 'linear-gradient(45deg, #667eea, #764ba2)';
+                    card2.element.textContent = '';
+                    card2.element.style.background = 'linear-gradient(45deg, #667eea, #764ba2)';
+                    card1.element.classList.remove('flipped');
+                    card2.element.classList.remove('flipped');
+                }, 1000);
+            }
+            
+            flippedCards = [];
+        }
+
+        function resetMemory() {
+            matchedPairs = 0;
+            initMemory();
+        }
+
+        // Game 4: Color Splash Paint
+        const paintCanvas = document.getElementById('paintCanvas');
+        const paintCtx = paintCanvas.getContext('2d');
+        let paintColor = '#ff6b6b';
+        let isDrawing = false;
+        let score4 = 0;
+        let lastX, lastY;
+
+        function resizePaintCanvas() {
+            paintCanvas.width = paintCanvas.offsetWidth;
+            paintCanvas.height = paintCanvas.offsetHeight;
+            clearPaint();
+        }
+
+        paintCanvas.addEventListener('mousedown', (e) => {
+            isDrawing = true;
+            const rect = paintCanvas.getBoundingClientRect();
+            lastX = e.clientX - rect.left;
+            lastY = e.clientY - rect.top;
+        });
+
+        paintCanvas.addEventListener('mousemove', (e) => {
+            if (!isDrawing) return;
+            
+            const rect = paintCanvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            paintCtx.beginPath();
+            paintCtx.moveTo(lastX, lastY);
+            paintCtx.lineTo(x, y);
+            paintCtx.strokeStyle = paintColor;
+            paintCtx.lineWidth = 10;
+            paintCtx.lineCap = 'round';
+            paintCtx.stroke();
+            
+            // Add splatter effect
+            if (Math.random() > 0.7) {
+                paintCtx.beginPath();
+                paintCtx.arc(x + (Math.random() - 0.5) * 30, y + (Math.random() - 0.5) * 30, Math.random() * 8 + 2, 0, Math.PI * 2);
+                paintCtx.fillStyle = paintColor;
+                paintCtx.globalAlpha = 0.3;
+                paintCtx.fill();
+                paintCtx.globalAlpha = 1;
+            }
+            
+            lastX = x;
+            lastY = y;
+            
+            score4++;
+            document.getElementById('score4').textContent = score4;
+        });
+
+        paintCanvas.addEventListener('mouseup', () => {
+            isDrawing = false;
+        });
+
+        paintCanvas.addEventListener('mouseleave', () => {
+            isDrawing = false;
+        });
+
+        function selectPaintColor(color) {
+            paintColor = color;
+            document.querySelectorAll('.paint-color').forEach(el => {
+                el.classList.remove('selected');
+            });
+            event.target.classList.add('selected');
+        }
+
+        function clearPaint() {
+            paintCtx.fillStyle = 'white';
+            paintCtx.fillRect(0, 0, paintCanvas.width, paintCanvas.height);
+        }
+
+        // Game 5: Balloon Pop Holi
+        let score5 = 0;
+        const balloonGame = document.getElementById('balloonGame');
+
+        function createBalloons() {
+            balloonGame.innerHTML = '';
+            const colors = ['#ff6b6b', '#4ecdc4', '#ffe66d', '#c77dff', '#ff9a9e', '#a8e6cf'];
+            
+            for (let i = 0; i < 10; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.style.left = Math.random() * (balloonGame.offsetWidth - 60) + 'px';
+                balloon.style.top = Math.random() * (balloonGame.offsetHeight - 80) + 'px';
+                balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+                balloon.style.animationDelay = Math.random() * 2 + 's';
+                balloon.textContent = '🎈';
+                balloon.onclick = function(e) {
+                    popBalloon(this);
+                    e.stopPropagation();
+                };
+                balloonGame.appendChild(balloon);
+            }
+        }
+
+        function popBalloon(balloon) {
+            balloon.classList.add('pop');
+            score5 += 10;
+            document.getElementById('score5').textContent = score5;
+            
+            setTimeout(() => {
+                balloon.remove();
+            }, 200);
+        }
+
+        function resetAllGames() {
+            // Reset scores
+            score1 = score2 = score3 = score4 = score5 = 0;
+            document.getElementById('score1').textContent = '0';
+            document.getElementById('score2').textContent = '0';
+            document.getElementById('score3').textContent = '0';
+            document.getElementById('score4').textContent = '0';
+            document.getElementById('score5').textContent = '0';
+            
+            // Reset Game 1
+            generateColorMatch();
+            
+            // Reset Game 2
+            clearSplashes();
+            
+            // Reset Game 3
+            resetMemory();
+            
+            // Reset Game 4
+            clearPaint();
+            
+            // Reset Game 5
+            createBalloons();
+        }
+
+        // Add shake animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-10px); }
+                75% { transform: translateX(10px); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize everything
+        window.onload = () => {
+            createColorRain();
+            resizeSplashCanvas();
+            resizePaintCanvas();
+            generateColorMatch();
+            initMemory();
+            createBalloons();
+        };
+
+        window.onresize = () => {
+            resizeSplashCanvas();
+            resizePaintCanvas();
+        };
+    </script>
+</body>
+</html>
